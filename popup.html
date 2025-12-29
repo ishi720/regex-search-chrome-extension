@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>正規表現検索</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 正規表現検索</h1>
+    
+    <div class="search-box">
+      <input type="text" id="pattern" placeholder="正規表現パターン" autofocus>
+      <div class="flags">
+        <label><input type="checkbox" id="flag-i" checked> i (大文字小文字無視)</label>
+        <label><input type="checkbox" id="flag-g" checked> g (全体検索)</label>
+        <label><input type="checkbox" id="flag-m"> m (複数行)</label>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button id="search" class="primary">検索</button>
+      <button id="clear">クリア</button>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div id="navigation" class="navigation hidden">
+      <button id="prev">◀ 前へ</button>
+      <span id="counter">0 / 0</span>
+      <button id="next">次へ ▶</button>
+    </div>
+
+    <div class="presets">
+      <p>よく使うパターン:</p>
+      <button class="preset" data-pattern="\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b">メールアドレス</button>
+      <button class="preset" data-pattern="https?://[^\s<>\"]+">URL</button>
+      <button class="preset" data-pattern="\d{3}-\d{4}">郵便番号</button>
+      <button class="preset" data-pattern="0\d{1,4}-\d{1,4}-\d{4}">電話番号</button>
+      <button class="preset" data-pattern="\d+">数字</button>
+    </div>
+
+    <div class="footer">
+      <small>Ctrl+Shift+F でクイック起動</small>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
